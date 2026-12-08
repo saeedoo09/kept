@@ -27,6 +27,14 @@
 - **App lock** — PIN or fingerprint, content hidden on the lock screen
 - **Backup** of your whole library
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/lock-screen.jpg" alt="Kept app lock screen — fingerprint unlock" width="280">
+  <br>
+  <em>App lock — your texts stay protected and encrypted until you unlock with your fingerprint.</em>
+</p>
+
 ## Reach it from anywhere
 
 | Access point | What it does |
