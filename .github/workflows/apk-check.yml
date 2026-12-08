@@ -1,0 +1,28 @@
+name: APK check
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify APK
+        run: |
+          python3 - <<'PY'
+          import hashlib, zipfile, os
+          path = "Kept-0.6.1-arm64.apk"
+          z = zipfile.ZipFile(path)
+          bad = z.testzip()
+          assert bad is None, f"corrupt entry: {bad}"
+          assert "AndroidManifest.xml" in z.namelist()
+          digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("## APK check\n")
+              f.write(f"- File: {path}\n")
+              f.write(f"- Entries: {len(z.namelist())}\n")
+              f.write(f"- SHA-256: `{digest}`\n")
+          print("APK OK", digest)
+          PY
