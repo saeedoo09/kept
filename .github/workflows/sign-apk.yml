@@ -14,7 +14,7 @@ on:
         default: "Kept-0.6.1-arm64.apk"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   sign:
@@ -63,3 +63,15 @@ jobs:
           name: Kept-signed-apk
           path: signed/Kept-signed.apk
           if-no-files-found: error
+
+      - name: Commit signed APK to this branch
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          cp signed/Kept-signed.apk Kept-0.6.1-patched-signed.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Kept-0.6.1-patched-signed.apk
+          git commit -m "Add signed APK (built by CI with the release key)"
+          git push origin "HEAD:${REF}"
