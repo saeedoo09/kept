@@ -25,7 +25,8 @@
 - **Scan** — extract text (OCR) from images and screenshots
 - **Screenshots** — capture, organise, and **search inside them by their text**; read QR codes; blur/redact sensitive parts before sharing
 - **App lock** — PIN or fingerprint, content hidden on the lock screen
-- **Backup** of your whole library
+- **Backup** of your whole library — an encrypted `.kept` file you save on your device or, from the system file picker, on Google Drive (the app itself never connects to the internet)
+- **Block screenshots** switch in Settings, and password fields are no longer hidden from the keyboard history
 
 ## Screenshots
 
@@ -68,7 +69,7 @@ Get the APK from the **[latest release](https://github.com/saeedoo09/kept/releas
 
 | | |
 |---|---|
-| Version | 0.6.1 |
+| Version | 0.7.5 |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
 | Size | 10.3 MB |
