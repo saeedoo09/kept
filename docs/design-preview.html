@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept — معاينة لغة التصميم</title>
+<meta name="claude:search" content="Interactive design-token preview for the Kept clipboard app. Shows the light and dark colour palettes as swatches and a live liquid-glass bottom bar over scrolling content with blur-level switching. Arabic, right-to-left, flat blue palette.">
+<style>
+:root{--bg:#F2F4F8;--card:#FFFFFF;--text:#12161F;--sub:#5B6475;--accent:#4566C2;--onAccent:#FFFFFF;--soft:#4566C21A;--glass:#FFFFFFB8;--gb:#FFFFFFE6;--line:#00000014;--danger:#D93A3A;
+--fill:#FFFFFFF5;--hi:#FFFFFF40;--bw:.95}
+[data-t=dark]{--bg:#0B0E14;--card:#161B25;--text:#E8ECF4;--sub:#98A2B3;--accent:#93AAE6;--onAccent:#0B0E14;--soft:#93AAE624;--glass:#1C212CC2;--gb:#FFFFFF1F;--line:#FFFFFF14;--danger:#FF6B6B;
+--fill:#1C212CF2;--hi:#28303C33;--bw:.3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/24px system-ui,"Noto Sans Arabic",sans-serif;transition:background .2s,color .2s}
+main{max-width:920px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;line-height:36px;font-weight:600;margin:8px 0 0}
+h2{font-size:16px;line-height:24px;font-weight:500;margin:32px 0 10px}
+p.s{color:var(--sub);margin:0;font-size:14px;line-height:22px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--sub);font:inherit;font-size:14px;padding:6px 16px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.sw{background:var(--card);border-radius:12px;border:1px solid var(--line);overflow:hidden;cursor:pointer;padding:0;text-align:start;font:inherit;color:inherit}
+.chip{height:64px;position:relative;background-image:linear-gradient(45deg,#8883 25%,transparent 25% 75%,#8883 75%),linear-gradient(45deg,#8883 25%,transparent 25% 75%,#8883 75%);background-size:12px 12px;background-position:0 0,6px 6px}
+.chip i{position:absolute;inset:0}
+.sw div.m{padding:8px 12px}.sw b{font-weight:500;display:block;font-size:14px}.sw code{font-size:12px;color:var(--sub);direction:ltr;display:block;text-align:start}
+.stage{position:relative;height:560px;border-radius:24px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.scroll{position:absolute;inset:0;overflow:auto;padding:16px 14px 110px}
+.row{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line)}
+.row b{font-weight:500}.row span{color:var(--sub);font-size:12px;line-height:18px;display:block}
+.hero{border-radius:12px;padding:18px;margin-bottom:10px;background:linear-gradient(135deg,#4566C2,#93AAE6 60%,#D93A3A);color:#fff;font-size:26px;line-height:36px;font-weight:600}
+.nav{position:absolute;inset-inline:14px;bottom:12px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:space-around;
+ box-shadow:0 18px 18px -8px #0000003d,0 2px 6px #0000000f;border:1px solid color-mix(in srgb,#fff calc(var(--bw)*100%),transparent);
+ background:linear-gradient(var(--hi),var(--hi)),var(--fill);}
+.nav[data-m=full]{backdrop-filter:blur(3px) saturate(1.2);-webkit-backdrop-filter:blur(3px) saturate(1.2);background:linear-gradient(var(--hi),var(--hi)),var(--glass)}
+.nav[data-m=blur]{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(var(--hi),var(--hi)),var(--glass)}
+.nav[data-m=simple]{background:var(--glass)}
+.nav button{border:0;background:none;color:var(--sub);font:inherit;font-size:12px;line-height:18px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;border-radius:12px;cursor:pointer}
+.nav button.on{color:var(--accent);background:var(--soft)}
+.nav svg{width:22px;height:22px;fill:currentColor}
+.btn{display:inline-block;background:var(--accent);color:var(--onAccent);border-radius:999px;padding:12px 28px;font-weight:600}
+.tags span{display:inline-block;border-radius:999px;padding:2px 12px;margin:0 0 6px 6px;font-size:12px;line-height:18px;background:var(--soft);color:var(--accent)}
+.tags span.d{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:22px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{font-weight:500;color:var(--sub)}code{direction:ltr;unicode-bidi:embed}
+.note{font-size:12px;line-height:18px;color:var(--sub);margin-top:8px}
+.ty div{margin:6px 0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--onAccent);padding:6px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Kept — لغة التصميم</h1>
+<p class="s">القيم مستخرجة من كود التطبيق (v0.6.1). اضغط على أي لون لنسخه.</p>
+<div class="bar">
+ <div class="seg" id="theme"><button data-v="light" class="on">فاتح</button><button data-v="dark">داكن</button></div>
+</div>
+
+<h2>الألوان</h2>
+<div class="grid" id="sw"></div>
+
+<h2>التأثير الزجاجي</h2>
+<div class="bar"><div class="seg" id="mode">
+ <button data-v="full" class="on">Full · تمويه 3dp + انكسار</button><button data-v="blur">Blur · تمويه 10dp</button><button data-v="simple">Simple · مسطّح</button></div></div>
+<div class="stage">
+ <div class="scroll">
+  <div class="hero">Everything you copy, kept.</div>
+  <div class="row"><b>رقم الحساب البنكي</b><span>IBAN SA03 8000 0000 6080 1016 7519</span></div>
+  <div class="row"><b>عنوان العمل</b><span>طريق الملك فهد، الرياض</span></div>
+  <div class="row tags"><span>عمل</span><span>شخصي</span><span>عناوين</span><span class="d">حساس</span></div>
+  <div class="row"><b>رابط الاجتماع</b><span>meet.example.com/abc-defg-hij</span></div>
+  <div class="row"><b>كود التحقق</b><span>482 913</span></div>
+  <div class="row"><b>ملاحظة</b><span>مرر المحتوى خلف الشريط لترى التمويه.</span></div>
+  <div class="hero" style="background:linear-gradient(135deg,#D93A3A,#4566C2)">Offline · Encrypted</div>
+  <div class="row"><b>بريد إلكتروني</b><span>name@example.com</span></div>
+  <div class="row"><b>رقم هاتف</b><span>+966 50 000 0000</span></div>
+  <div style="text-align:center;margin:16px 0"><span class="btn">فتح القفل</span></div>
+ </div>
+ <div class="nav" id="nav" data-m="full">
+  <button class="on"><svg viewBox="0 0 24 24"><path d="M19 2h-4.2a3 3 0 0 0-5.6 0H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>الحافظة</button>
+  <button><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg>ملاحظات</button>
+  <button><svg viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.6-.6 3.1-1.6 4.2l.3.3h.8l5 5-1.5 1.5-5-5v-.8l-.3-.3A6.5 6.5 0 1 1 9.5 3m0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg>بحث</button>
+  <button><svg viewBox="0 0 24 24"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.8 7.8 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7"/></svg>الإعدادات</button>
+ </div>
+</div>
+<p class="note">ملاحظة: المتصفح لا يدعم Shader الانكسار (AGSL) الموجود في وضع Full على أندرويد 13+؛ هنا يظهر التمويه والحد والظل فقط. معادلة الانكسار الأصلية في <code>DESIGN.md</code>.</p>
+
+<h2>مواصفات سطح الزجاج</h2>
+<div class="row"><table>
+<tr><th>الخاصية</th><th>فاتح</th><th>داكن</th></tr>
+<tr><td>تعبئة glass</td><td><code>#FFFFFF @72%</code></td><td><code>#1C212C @76%</code></td></tr>
+<tr><td>حد glass</td><td><code>#FFFFFF @90%</code></td><td><code>#FFFFFF @12%</code></td></tr>
+<tr><td>تعبئة الشريط</td><td><code>#FFFFFF @96%</code></td><td><code>#1C212C @95%</code></td></tr>
+<tr><td>حد الشريط</td><td><code>أبيض @95%</code></td><td><code>أبيض @30%</code></td></tr>
+<tr><td>طبقة إضافية</td><td><code>#FFFFFF @25%</code></td><td><code>#28303C @20%</code></td></tr>
+<tr><td>الظل</td><td colspan="2"><code>elevation 18dp · ambient 6% · spot 20%</code></td></tr>
+<tr><td>الأبعاد</td><td colspan="2"><code>ارتفاع 64dp · زوايا 18dp · هوامش 14 / 12dp</code></td></tr>
+<tr><td>Full / Blur</td><td colspan="2"><code>3dp + انكسار (API 33+) / 10dp</code></td></tr>
+</table></div>
+
+<h2>الخطوط</h2>
+<div class="row ty">
+<div style="font-size:26px;line-height:36px;font-weight:600">عنوان كبير — 26/36 · 600</div>
+<div style="font-size:16px;line-height:24px;font-weight:500">عنوان قسم — 16/24 · 500</div>
+<div style="font-size:15px;line-height:24px">نص أساسي — 15/24</div>
+<div style="font-size:14px;line-height:22px">نص — 14/22</div>
+<div style="font-size:12px;line-height:18px">تسمية صغيرة — 12/18 · 400</div>
+<p class="note">خط النظام الافتراضي (لا توجد ملفات خطوط في الـ APK).</p>
+</div>
+</main>
+<div id="toast">تم النسخ</div>
+<script>
+const P=[['bg','الخلفية','#F2F4F8','#0B0E14'],['card','البطاقة','#FFFFFF','#161B25'],['text','النص','#12161F','#E8ECF4'],['sub','النص الثانوي','#5B6475','#98A2B3'],
+['accent','Accent','#4566C2','#93AAE6'],['onAccent','On accent','#FFFFFF','#0B0E14'],['accentSoft','Accent soft','#4566C21A','#93AAE624'],
+['glass','Glass','#FFFFFFB8','#1C212CC2'],['glassBorder','Glass border','#FFFFFFE6','#FFFFFF1F'],['line','Line','#00000014','#FFFFFF14'],['danger','Danger','#FF0000'.replace('#FF0000','#D93A3A'),'#FF6B6B']];
+const $=s=>document.querySelector(s),root=document.documentElement;let th='light';
+function draw(){$('#sw').innerHTML=P.map(p=>{const v=p[th=='light'?2:3];return `<button class="sw" data-c="${v}"><div class="chip"><i style="background:${v}"></i></div><div class="m"><b>${p[1]}</b><code>${p[0]} · ${v}</code></div></button>`}).join('')}
+document.addEventListener('click',e=>{const s=e.target.closest('.sw');if(s){try{navigator.clipboard.writeText(s.dataset.c)}catch(_){}const t=$('#toast');t.textContent='تم نسخ '+s.dataset.c;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1200)}
+ const b=e.target.closest('.seg button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));
+ if(b.parentNode.id=='theme'){th=b.dataset.v;root.dataset.t=th;draw()}else $('#nav').dataset.m=b.dataset.v;
+ const n=e.target.closest('.nav button');});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x==b))});
+draw();
+</script>
+</body>
+</html>

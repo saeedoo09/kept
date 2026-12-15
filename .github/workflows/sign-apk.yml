@@ -1,0 +1,60 @@
+name: Sign APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk:
+        description: "Path of the APK in the repo to sign"
+        required: true
+        default: "Kept-0.6.1-arm64.apk"
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sign and verify
+        env:
+          KEYSTORE_B64: ${{ secrets.KEPT_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEPT_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEPT_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEPT_KEY_PASSWORD }}
+          APK_IN: ${{ inputs.apk }}
+        run: |
+          set -euo pipefail
+          for v in KEYSTORE_B64 KEY_ALIAS KEYSTORE_PASSWORD KEY_PASSWORD; do
+            [ -n "${!v}" ] || { echo "Missing secret for $v"; exit 1; }
+          done
+          [ -f "$APK_IN" ] || { echo "APK not found: $APK_IN"; exit 1; }
+
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          KS="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$KS"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$KS"
+
+          mkdir -p signed
+          "$BT/zipalign" -f -p 4 "$APK_IN" signed/aligned.apk
+          "$BT/apksigner" sign \
+            --ks "$KS" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out signed/Kept-signed.apk signed/aligned.apk
+          rm -f signed/aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs signed/Kept-signed.apk > signed/verify.txt
+          grep -E "Verified using|certificate SHA-256" signed/verify.txt
+
+          {
+            echo "## Signed APK"
+            echo "- Input: $APK_IN"
+            echo "- APK SHA-256: \`$(sha256sum signed/Kept-signed.apk | cut -d' ' -f1)\`"
+            echo "- $(grep -m1 'certificate SHA-256' signed/verify.txt)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kept-signed-apk
+          path: signed/Kept-signed.apk
+          if-no-files-found: error
