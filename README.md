@@ -69,7 +69,7 @@ Get the APK from the **[latest release](https://github.com/saeedoo09/kept/releas
 
 | | |
 |---|---|
-| Version | 0.7.5 |
+| Version | 0.7.6 |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
 | Size | 10.3 MB |

@@ -4,14 +4,14 @@ on:
   push:
     branches: [claude/vigilant-shannon-nast4w]
     paths:
-      - Kept-0.7.5-unsigned.apk
+      - Kept-0.7.6-unsigned.apk
       - .github/workflows/sign-apk.yml
   workflow_dispatch:
     inputs:
       apk:
         description: "Path of the APK in the repo to sign"
         required: true
-        default: "Kept-0.7.5-unsigned.apk"
+        default: "Kept-0.7.6-unsigned.apk"
 
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEPT_KEY_ALIAS }}
           KEYSTORE_PASSWORD: ${{ secrets.KEPT_KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEPT_KEY_PASSWORD }}
-          APK_IN: ${{ inputs.apk || 'Kept-0.7.5-unsigned.apk' }}
+          APK_IN: ${{ inputs.apk || 'Kept-0.7.6-unsigned.apk' }}
         run: |
           set -euo pipefail
           for v in KEYSTORE_B64 KEY_ALIAS KEYSTORE_PASSWORD KEY_PASSWORD; do
@@ -69,9 +69,9 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          cp signed/Kept-signed.apk Kept-0.7.5-signed.apk
+          cp signed/Kept-signed.apk Kept-0.7.6-signed.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Kept-0.7.5-signed.apk
+          git add Kept-0.7.6-signed.apk
           git commit -m "Add signed APK (built by CI with the release key)"
           git push origin "HEAD:${REF}"
