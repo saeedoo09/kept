@@ -1,6 +1,11 @@
 name: Sign APK
 
 on:
+  push:
+    branches: [claude/vigilant-shannon-nast4w]
+    paths:
+      - Kept-0.6.1-patched-unsigned.apk
+      - .github/workflows/sign-apk.yml
   workflow_dispatch:
     inputs:
       apk:
@@ -23,7 +28,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEPT_KEY_ALIAS }}
           KEYSTORE_PASSWORD: ${{ secrets.KEPT_KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEPT_KEY_PASSWORD }}
-          APK_IN: ${{ inputs.apk }}
+          APK_IN: ${{ inputs.apk || 'Kept-0.6.1-patched-unsigned.apk' }}
         run: |
           set -euo pipefail
           for v in KEYSTORE_B64 KEY_ALIAS KEYSTORE_PASSWORD KEY_PASSWORD; do
