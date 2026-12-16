@@ -4,25 +4,40 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+env:
+  CERT_SHA1: f5d7a257ecbf1f137a865fa79650325ffc56e9c7
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Verify APK
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Verify APKs
         run: |
-          python3 - <<'PY'
-          import hashlib, zipfile, os
-          path = "Kept-0.6.1-arm64.apk"
-          z = zipfile.ZipFile(path)
+          set -euo pipefail
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          shopt -s nullglob
+          apks=(Kept-*.apk)
+          [ ${#apks[@]} -gt 0 ] || { echo "No APK in the repo root"; exit 1; }
+          echo "## APK check" >> "$GITHUB_STEP_SUMMARY"
+          for f in "${apks[@]}"; do
+            python3 -I - "$f" <<'PY'
+          import sys, zipfile
+          z = zipfile.ZipFile(sys.argv[1])
           bad = z.testzip()
           assert bad is None, f"corrupt entry: {bad}"
           assert "AndroidManifest.xml" in z.namelist()
-          digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write("## APK check\n")
-              f.write(f"- File: {path}\n")
-              f.write(f"- Entries: {len(z.namelist())}\n")
-              f.write(f"- SHA-256: `{digest}`\n")
-          print("APK OK", digest)
           PY
+            line="- \`$f\` · SHA-256 \`$(sha256sum "$f" | cut -d' ' -f1)\`"
+            case "$f" in
+              *-signed.apk)
+                "$BT/apksigner" verify --print-certs "$f" > v.txt
+                got="$(grep -m1 'certificate SHA-1 digest' v.txt | awk '{print $NF}')"
+                [ "$got" = "$CERT_SHA1" ] || { echo "$f: wrong certificate $got"; exit 1; }
+                line="$line · release key ✓" ;;
+            esac
+            echo "$line" >> "$GITHUB_STEP_SUMMARY"; echo "$line"
+          done
