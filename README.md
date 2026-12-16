@@ -3,14 +3,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.6.1"><img src="https://img.shields.io/badge/release-v0.6.1-2F5FE3" alt="Release v0.6.1"></a>
+  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.7.7"><img src="https://img.shields.io/badge/release-v0.7.7-175DDC" alt="Release v0.7.7"></a>
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform: Android">
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-lightgrey" alt="ABI: arm64-v8a">
   <a href="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml"><img src="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml/badge.svg" alt="APK check"></a>
   <img src="https://img.shields.io/badge/internet-none-success" alt="No internet">
+  <img src="https://img.shields.io/badge/language-Arabic%20%7C%20English-informational" alt="Arabic and English">
 </p>
 
 # Kept
+
+> Offline Android clipboard manager — everything you copy, kept.
+
+[Features](#features) · [Screenshots](#screenshots) · [Download & install](#download--install) · [Privacy](#privacy-first) · [Design](#design) · [Tech](#tech)
 
 **Kept saves everything you copy, organises it into categories, and gets it back to you in one tap** — from the notification, the text-selection menu, or its own keyboard. Everything is stored **encrypted on your device**: no internet, no account, no cloud.
 
@@ -59,7 +64,7 @@
 - **Offline by design** — the app has no internet access at all
 - **Encrypted on-device** — entries, categories, notes and screenshots never leave the phone
 - **No account, no ads, no tracking**
-- The keyboard never sends anything you type off the device, and password fields hide clipboard content automatically
+- The keyboard never sends anything you type off the device
 
 ## How saving works on Android 10+
 
@@ -71,17 +76,20 @@ Android blocks background clipboard access, so Kept offers three levels:
 
 No Accessibility Service abuse, no root — by design.
 
-## Download
+## Download & install
 
-Get the APK from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** and install it on your device (you may need to allow installs from your browser/files app).
+1. Download `Kept-0.7.7-signed.apk` from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** (Assets).
+2. Open it on your phone and allow installs from your browser/files app if asked.
+3. Updating over an older build signed with a different key requires uninstalling first — export a backup from Settings → Backup first.
 
 | | |
 |---|---|
 | Version | 0.7.7 |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
-| Size | 10.3 MB |
-| SHA-256 | `eafe5fad7f1d88bbf3cd93ec2c0e4403182bd502faa5de0789a01b51f3d5dc62` |
+| Size | 10.4 MB |
+| SHA-256 | `a81016ef4656d9f474b27019607d489d1deeac6abf60f7fdf80960d7f46d5fd2` |
+| Signing key SHA-1 | `F5:D7:A2:57:EC:BF:1F:13:7A:86:5F:A7:96:50:32:5F:FC:56:E9:C7` |
 
 ## Design
 
