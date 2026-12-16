@@ -140,10 +140,14 @@ public final class Lk {
             }
         };
         IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF);
-        if (Build.VERSION.SDK_INT >= 33) {
-            app.registerReceiver(screenOff, f, Context.RECEIVER_NOT_EXPORTED);
-        } else {
-            app.registerReceiver(screenOff, f);
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                app.registerReceiver(screenOff, f, Context.RECEIVER_NOT_EXPORTED);
+            } else {
+                app.registerReceiver(screenOff, f);
+            }
+        } catch (Throwable t) {
+            screenOff = null; // try again on the next unlock
         }
     }
 
@@ -295,18 +299,6 @@ public final class Lk {
             if (out.size() > max) throw new IOException("Too large");
         }
         return out.toByteArray();
-    }
-
-    /** Escapes % _ and \ for LIKE ... ESCAPE '\'. */
-    public static String likeEsc(String q) {
-        if (q == null) return null;
-        StringBuilder b = new StringBuilder(q.length() + 8);
-        for (int i = 0; i < q.length(); i++) {
-            char ch = q.charAt(i);
-            if (ch == '%' || ch == '_' || ch == '\\') b.append('\\');
-            b.append(ch);
-        }
-        return b.toString();
     }
 
     /** Deletes shared files older than 10 minutes from cache/share. */

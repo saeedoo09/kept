@@ -1049,7 +1049,7 @@
 
     move-result-object v2
 
-    const-string v3, "V 0.7.8  \u2022  "
+    const-string v3, "V 0.7.9  \u2022  "
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 

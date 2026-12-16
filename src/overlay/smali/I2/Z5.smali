@@ -875,6 +875,10 @@
 
     invoke-static/range {v6 .. v15}, La/a;->u(LX0/f;Ljava/lang/String;Ljava/lang/String;ZZLH3/a;LH3/e;Ly0/o;II)V
 
+    invoke-static {}, Lapp/kept/KIcons;->mobileOff()LX0/f;
+
+    move-result-object v6
+
     const-string v1, "\u0645\u0646\u0639 \u0644\u0642\u0637\u0629 \u0627\u0644\u0634\u0627\u0634\u0629"
 
     const-string v2, "Block screenshots"
@@ -917,6 +921,10 @@
 
     invoke-static/range {v6 .. v15}, La/a;->u(LX0/f;Ljava/lang/String;Ljava/lang/String;ZZLH3/a;LH3/e;Ly0/o;II)V
 
+
+    invoke-static {}, Lapp/kept/KIcons;->visibilityOff()LX0/f;
+
+    move-result-object v6
 
     const-string v1, "\u0625\u062e\u0641\u0627\u0621 \u0627\u0644\u0646\u0635\u0648\u0635 \u0641\u0648\u0642 \u062d\u0642\u0648\u0644 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631"
 

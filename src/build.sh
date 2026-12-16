@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Rebuilds Kept 0.7.8 (unsigned) from the original 0.7.4 APK.
+# Rebuilds Kept 0.7.9 (unsigned) from the original 0.7.4 APK.
 # Needs: java 11+ (javac), python3, curl, unzip, sha256sum. Output is unsigned: CI signs it.
 set -euo pipefail
 cd "$(dirname "$0")"; W=work; mkdir -p $W
-VC=26; VN=0.7.8   # versionName must stay 5 characters (patched in place)
+VC=27; VN=0.7.9   # versionName must stay 5 characters (patched in place)
 get() { # url file sha256
   [ -f "$2" ] || curl --retry 6 --retry-delay 5 --retry-all-errors -fL "$1" -o "$2"
   echo "$3  $2" | sha256sum -c - >/dev/null || { echo "checksum mismatch: $2"; rm -f "$2"; exit 1; }
@@ -19,7 +19,10 @@ rm -rf $W/dec $W/cls $W/h; java -jar $W/apktool.jar d -f base/Kept-0.7.4-origina
 cp -r overlay/smali/. $W/dec/smali/          # smali changes only; res/ and the manifest come from the original APK
 java -jar $W/apktool.jar b $W/dec -o $W/rebuilt.apk
 mkdir -p $W/cls $W/h
-javac --release 8 -nowarn -cp $W/android.jar -d $W/cls java-helper/app/kept/*.java
+# stubs/: compile-only copies of the app's R8-renamed Compose classes (icon builder); they are not packaged
+rm -rf $W/stubs; mkdir -p $W/stubs
+javac --release 8 -nowarn -cp $W/android.jar -d $W/stubs $(find stubs -name '*.java')
+javac --release 8 -nowarn -cp $W/android.jar:$W/stubs -d $W/cls java-helper/app/kept/*.java
 java -cp $W/dx.jar com.android.dx.command.Main --dex --output=$W/h/classes.dex $W/cls
 unzip -o -q $W/rebuilt.apk classes.dex -d $W/h/main
 python3 -I tools/patch_apk.py base/Kept-0.7.4-original.apk $W/h/main/classes.dex Kept-$VN-unsigned.apk $W/h/classes.dex $VC $VN

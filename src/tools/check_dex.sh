@@ -12,4 +12,7 @@ unzip -q -o "$APK" 'classes*.dex' -d "$T"
 CL=$(cd "$SRC/overlay/smali" && find . -name '*.smali' | sed 's#^\./#L#;s#\.smali$#;#' | paste -sd,)
 java -jar "$BS" d "$T/classes.dex" -b "$FW" -c "$T/classes2.dex" -r ALL,FULLMERGE --classes "$CL" -o "$T/a"
 java -jar "$BS" d "$T/classes2.dex" -b "$FW" -c "$T/classes.dex" -r ALL,FULLMERGE -o "$T/b"
-python3 -I "$H/check_dex.py" "$T/a" "$T/b"
+# classes in classes.dex that classes2.dex uses (e.g. the R8-renamed Compose icon builder)
+REF=$(grep -rhoE 'L[A-Za-z0-9_/$]+;->' "$T/b" | sed 's/->$//' | sort -u | grep -v '^Lapp/kept/' | paste -sd, || true)
+java -jar "$BS" d "$T/classes.dex" --classes "$REF" -o "$T/c"
+python3 -I "$H/check_dex.py" "$T/a" "$T/b" "defs:$T/c"

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.7.8"><img src="https://img.shields.io/badge/release-v0.7.8-175DDC" alt="Release v0.7.8"></a>
+  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.7.9"><img src="https://img.shields.io/badge/release-v0.7.9-175DDC" alt="Release v0.7.9"></a>
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform: Android">
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-lightgrey" alt="ABI: arm64-v8a">
   <a href="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml"><img src="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml/badge.svg" alt="APK check"></a>
@@ -78,17 +78,17 @@ No Accessibility Service abuse, no root — by design.
 
 ## Download & install
 
-1. Download `Kept-0.7.8.apk` from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** (Assets).
+1. Download `Kept-0.7.9.apk` from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** (Assets).
 2. Open it on your phone and allow installs from your browser/files app if asked.
-3. It installs over 0.7.5–0.7.7 without uninstalling (same signing key). Updating over an older build signed with a different key requires uninstalling first — export a backup from Settings → Backup first.
+3. It installs over 0.7.5–0.7.8 without uninstalling (same signing key). Updating over an older build signed with a different key requires uninstalling first — export a backup from Settings → Backup first.
 
 | | |
 |---|---|
-| Version | 0.7.8 (versionCode 26) |
+| Version | 0.7.9 (versionCode 27) |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
 | Size | 10.4 MB |
-| SHA-256 | `e07d31cc0bd0776115489203791649df8091e2f0eaaf4884d1d06cbbc86c17d4` |
+| SHA-256 | `SHA_PENDING` |
 | Signing key SHA-1 | `F5:D7:A2:57:EC:BF:1F:13:7A:86:5F:A7:96:50:32:5F:FC:56:E9:C7` |
 
 ## Design
@@ -118,13 +118,17 @@ Kotlin · Jetpack Compose · Material 3 · Room · CameraX / ML Kit (Scan) · Ha
 
 No `INTERNET` permission.
 
+## Credits
+
+Settings icons are [Material Icons](https://github.com/google/material-design-icons) by Google, Apache License 2.0.
+
 ## Source and build
 
-The Kotlin source is lost, so Kept is maintained as a patch over the original 0.7.4 APK. Everything needed to rebuild 0.7.8 is in [`src/`](src/): the base APK, the changed smali files, the Java helper classes, and `build.sh` (downloads are checked with SHA-256). See [`src/README.txt`](src/README.txt).
+The Kotlin source is lost, so Kept is maintained as a patch over the original 0.7.4 APK. Everything needed to rebuild 0.7.9 is in [`src/`](src/): the base APK, the changed smali files, the Java helper classes, and `build.sh` (downloads are checked with SHA-256). See [`src/README.txt`](src/README.txt).
 
 ## CI
 
-- **Sign APK** — on a push of `Kept-0.7.8-unsigned.apk`, first checks the code the way Android's verifier does (`src/tools/check_dex.sh`: no register read before it holds a value, no call to a missing method in the patched classes) and stops if it fails; then zipaligns and signs it with the release key from the repository secrets, checks the certificate SHA-1 above, and commits `Kept-0.7.8-signed.apk`.
+- **Sign APK** — on a push of `Kept-0.7.9-unsigned.apk`, first checks the code the way Android's verifier does (`src/tools/check_dex.sh`: no register read before it holds a value, no call to a missing method or use of a missing field in the patched and added classes) and stops if it fails; then zipaligns and signs it with the release key from the repository secrets, checks the certificate SHA-1 above, and commits `Kept-0.7.9-signed.apk`.
 - **APK check** — on every push, checks each APK in the repo root (archive integrity, SHA-256) and that signed APKs carry the release certificate.
 
 Older APKs are in [Releases](https://github.com/saeedoo09/kept/releases) and in the git history.
