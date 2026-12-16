@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.7.9"><img src="https://img.shields.io/badge/release-v0.7.9-175DDC" alt="Release v0.7.9"></a>
+  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.8.0"><img src="https://img.shields.io/badge/release-v0.8.0-175DDC" alt="Release v0.8.0"></a>
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform: Android">
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-lightgrey" alt="ABI: arm64-v8a">
   <a href="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml"><img src="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml/badge.svg" alt="APK check"></a>
@@ -27,7 +27,7 @@
 - **Categories** — Work, Personal, Addresses, and your own
 - **Multi-select & merge**, plus a **trash** with 30-day restore
 - **Notes** — a separate section for your own writing, never mixed with the clipboard
-- **Scan** — extract text (OCR) from images and screenshots
+- **Scan** — extract text (OCR) from images and screenshots, with a more accurate Arabic reader since 0.8.0
 - **Screenshots** — capture, organise, and **search inside them by their text**; read QR codes; blur/redact sensitive parts before sharing
 - **App lock** — password or fingerprint, shared by the app and the Kept keyboard: unlock either one and both open. Locks again after 1 hour, after 5 hours, when the phone screen locks, or once a day (open until midnight)
 - **Backup** of your whole library — an encrypted `.kept` file you save on your device or, from the system file picker, on Google Drive (the app itself never connects to the internet)
@@ -78,13 +78,13 @@ No Accessibility Service abuse, no root — by design.
 
 ## Download & install
 
-1. Download `Kept-0.7.9.apk` from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** (Assets).
+1. Download `Kept-0.8.0.apk` from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** (Assets).
 2. Open it on your phone and allow installs from your browser/files app if asked.
-3. It installs over 0.7.5–0.7.8 without uninstalling (same signing key). Updating over an older build signed with a different key requires uninstalling first — export a backup from Settings → Backup first.
+3. It installs over 0.7.5–0.7.9 without uninstalling (same signing key). Updating over an older build signed with a different key requires uninstalling first — export a backup from Settings → Backup first.
 
 | | |
 |---|---|
-| Version | 0.7.9 (versionCode 27) |
+| Version | 0.8.0 (versionCode 28) |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
 | Size | 10.4 MB |
@@ -122,13 +122,15 @@ No `INTERNET` permission.
 
 Settings icons are [Material Icons](https://github.com/google/material-design-icons) by Google, Apache License 2.0.
 
+The Arabic text-recognition model is [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) 4.1.0 by the Tesseract OCR project, Apache License 2.0.
+
 ## Source and build
 
-The Kotlin source is lost, so Kept is maintained as a patch over the original 0.7.4 APK. Everything needed to rebuild 0.7.9 is in [`src/`](src/): the base APK, the changed smali files, the Java helper classes, and `build.sh` (downloads are checked with SHA-256). See [`src/README.txt`](src/README.txt).
+The Kotlin source is lost, so Kept is maintained as a patch over the original 0.7.4 APK. Everything needed to rebuild 0.8.0 is in [`src/`](src/): the base APK, the changed smali files, the Java helper classes, and `build.sh` (downloads, including the Arabic OCR model, are checked with SHA-256). See [`src/README.txt`](src/README.txt).
 
 ## CI
 
-- **Sign APK** — on a push of `Kept-0.7.9-unsigned.apk`, first checks the code the way Android's verifier does (`src/tools/check_dex.sh`: no register read before it holds a value, no call to a missing method or use of a missing field in the patched and added classes) and stops if it fails; then zipaligns and signs it with the release key from the repository secrets, checks the certificate SHA-1 above, and commits `Kept-0.7.9-signed.apk`.
+- **Sign APK** — on a push of `Kept-0.8.0-unsigned.apk`, first checks the code the way Android's verifier does (`src/tools/check_dex.sh`: no register read before it holds a value, no call to a missing method or use of a missing field in the patched and added classes) and stops if it fails; then zipaligns and signs it with the release key from the repository secrets, checks the certificate SHA-1 above, and commits `Kept-0.8.0-signed.apk`.
 - **APK check** — on every push, checks each APK in the repo root (archive integrity, SHA-256) and that signed APKs carry the release certificate.
 
 Older APKs are in [Releases](https://github.com/saeedoo09/kept/releases) and in the git history.

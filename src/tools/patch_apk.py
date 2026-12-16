@@ -1,6 +1,8 @@
 import zipfile,struct,sys,shutil
 src,dex_src,out=sys.argv[1:4]; VC=int(sys.argv[5]); VN=sys.argv[6]
 dex2=sys.argv[4]
+# optional: name=path pairs that replace files of the base APK (e.g. assets/tessdata/ara.traineddata=...)
+repl=dict(a.split('=',1) for a in sys.argv[7:])
 zs=zipfile.ZipFile(src)
 man=bytearray(zs.read('AndroidManifest.xml'))
 # parse AXML: header 8 bytes, then chunks
@@ -53,9 +55,11 @@ for i in zs.infolist():
     data=zs.read(i)
     if i.filename=='AndroidManifest.xml': data=bytes(man)
     elif i.filename=='classes.dex': data=dex
+    elif i.filename in repl: data=open(repl.pop(i.filename),'rb').read()
     n=zipfile.ZipInfo(i.filename,i.date_time);n.compress_type=i.compress_type;n.external_attr=i.external_attr;n.create_system=i.create_system
     zo.writestr(n,data)
 if dex2:
     n=zipfile.ZipInfo('classes2.dex',(1981,1,1,1,1,0));n.compress_type=zipfile.ZIP_DEFLATED;n.external_attr=0o644<<16
     zo.writestr(n,open(dex2,'rb').read())
+assert not repl,('not in base APK',list(repl))
 zo.close();print('ok',changed)

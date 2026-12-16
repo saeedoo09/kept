@@ -28,7 +28,7 @@ def regs(ins):
         rs = rs[1:]
     if op.startswith('move-result') or op.startswith('move-exception') or op.startswith('const'):
         return []
-    if re.match(r'(add|sub|mul|div|rem|and|or|xor|shl|shr|ushr)-', op) and '/2addr' not in op:
+    if re.match(r"(add|sub|rsub|mul|div|rem|and|or|xor|shl|shr|ushr)-", op) and '/2addr' not in op:
         rs = rs[1:]
     return rs
 bad = 0

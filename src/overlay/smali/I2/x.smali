@@ -276,9 +276,9 @@
 
     move-result-object v1
 
-    const-string p1, "\u0627\u0644\u0625\u0635\u062f\u0627\u0631 0.7.9 \u00b7 \u0627\u0644\u062a\u0634\u0641\u064a\u0631 \u00b7 \u0627\u0644\u0645\u0637\u0648\u0651\u0631"
+    const-string p1, "\u0627\u0644\u0625\u0635\u062f\u0627\u0631 0.8.0 \u00b7 \u0627\u0644\u062a\u0634\u0641\u064a\u0631 \u00b7 \u0627\u0644\u0645\u0637\u0648\u0651\u0631"
 
-    const-string p2, "Version 0.7.9 \u00b7 encryption \u00b7 developer"
+    const-string p2, "Version 0.8.0 \u00b7 encryption \u00b7 developer"
 
     invoke-static {p1, p2}, LI2/o;->i(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

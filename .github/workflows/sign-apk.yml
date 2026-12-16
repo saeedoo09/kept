@@ -4,7 +4,7 @@ on:
   push:
     branches: [claude/blissful-gates-teurni]
     paths:
-      - Kept-0.7.9-unsigned.apk
+      - Kept-0.8.0-unsigned.apk
       - src/tools/check_dex.*
       - .github/workflows/sign-apk.yml
   workflow_dispatch:
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 0.7.9
+  VERSION: 0.8.0
   # SHA-1 of the release certificate. Signing fails if the key in the secrets is a different one.
   CERT_SHA1: f5d7a257ecbf1f137a865fa79650325ffc56e9c7
 
