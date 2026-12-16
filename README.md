@@ -31,6 +31,14 @@
 ## Screenshots
 
 <p align="center">
+  <img src="docs/screenshots/clipboard.png" alt="Clipboard — search, pinned and favourites" width="250">
+  <img src="docs/screenshots/notes.png" alt="Notes — notes and categories" width="250">
+  <img src="docs/screenshots/scan.png" alt="Scan — camera, photos, ID card and PDF" width="250">
+  <br>
+  <em>Clipboard, Notes and Scan — the three main tabs.</em>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/lock-screen.jpg" alt="Kept app lock screen — fingerprint unlock" width="280">
   <br>
   <em>App lock — your texts stay protected and encrypted until you unlock with your fingerprint.</em>
@@ -69,7 +77,7 @@ Get the APK from the **[latest release](https://github.com/saeedoo09/kept/releas
 
 | | |
 |---|---|
-| Version | 0.7.6 |
+| Version | 0.7.7 |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
 | Size | 10.3 MB |
