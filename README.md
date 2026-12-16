@@ -87,8 +87,8 @@ No Accessibility Service abuse, no root — by design.
 | Version | 0.8.0 (versionCode 28) |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
-| Size | 10.4 MB |
-| SHA-256 | `9d2c7da40a733480cf77cd25b0dc0e62d41357a44dd42226c3d07bdde2ec39fa` |
+| Size | 20.7 MB |
+| SHA-256 | `b5d9bf45957258f4b1bd0665bea751c5f44b5b3e7db15527c69a479a48d7641a` |
 | Signing key SHA-1 | `F5:D7:A2:57:EC:BF:1F:13:7A:86:5F:A7:96:50:32:5F:FC:56:E9:C7` |
 
 ## Design
