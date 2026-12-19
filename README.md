@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.7.7"><img src="https://img.shields.io/badge/release-v0.7.7-175DDC" alt="Release v0.7.7"></a>
+  <a href="https://github.com/saeedoo09/kept/releases/tag/v0.7.8"><img src="https://img.shields.io/badge/release-v0.7.8-175DDC" alt="Release v0.7.8"></a>
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform: Android">
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-lightgrey" alt="ABI: arm64-v8a">
   <a href="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml"><img src="https://github.com/saeedoo09/kept/actions/workflows/apk-check.yml/badge.svg" alt="APK check"></a>
@@ -31,6 +31,7 @@
 - **Screenshots** — capture, organise, and **search inside them by their text**; read QR codes; blur/redact sensitive parts before sharing
 - **App lock** — PIN or fingerprint, content hidden on the lock screen
 - **Backup** of your whole library — an encrypted `.kept` file you save on your device or, from the system file picker, on Google Drive (the app itself never connects to the internet)
+- **Generate a QR code** from any saved item — share it or save it as an image
 - **Block screenshots** switch in Settings, and password fields are no longer hidden from the keyboard history
 
 ## Screenshots
@@ -78,17 +79,17 @@ No Accessibility Service abuse, no root — by design.
 
 ## Download & install
 
-1. Download `Kept-0.7.7-signed.apk` from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** (Assets).
+1. Download `Kept-0.7.8-signed.apk` from the **[latest release](https://github.com/saeedoo09/kept/releases/latest)** (Assets).
 2. Open it on your phone and allow installs from your browser/files app if asked.
 3. Updating over an older build signed with a different key requires uninstalling first — export a backup from Settings → Backup first.
 
 | | |
 |---|---|
-| Version | 0.7.7 |
+| Version | 0.7.8 |
 | Package | `app.kept` |
 | ABI | arm64-v8a |
-| Size | 10.4 MB |
-| SHA-256 | `a81016ef4656d9f474b27019607d489d1deeac6abf60f7fdf80960d7f46d5fd2` |
+| Size | 10.9 MB |
+| SHA-256 | `4564f2307a1366b6a6264f0e4d7ecbe3514e9557c2b3fe1770f3cfd96e1dfa29` |
 | Signing key SHA-1 | `F5:D7:A2:57:EC:BF:1F:13:7A:86:5F:A7:96:50:32:5F:FC:56:E9:C7` |
 
 ## Design
